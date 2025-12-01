@@ -194,16 +194,25 @@
       const viewInRoom = urlParams.get("viewInRoom");
 
       const apiKey = "ba843e66-4b93-48f6-a02e-ea48d920e52e";
-      const appId = "fecf3bc7-c9ec-4c47-8555-98a74df58288";
+      const appId = "232bb125-07c2-42b5-b048-534209d4a491";
 
       if (apiKey) {
         const config = {
           platform: "web",
           mode: "private",
           category: appId ? "skinanalysis" : "",
-          configuration: {},
+          configuration: {
+            global: {
+              openLiveOnInit: true,
+            },
+            skinAnalysis: {
+              version: "GlamGen",
+              defaultFilter: true,
+              startScreen: false,
+            },
+          },
           meta: {
-            sdkVersion: version || "2.0.0",
+            sdkVersion: version || "1.0.0",
             debugText: true,
           },
         };
